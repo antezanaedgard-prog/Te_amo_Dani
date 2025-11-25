@@ -1,0 +1,260 @@
+/* --- 1. Estilos Base --- */
+body {
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    /*background-image: url('Img/fondo_pantalla.png');*/
+    background: #ffe6f0;
+
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-attachment: fixed;
+}
+
+#fireworks-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    display: block;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* --- 2. Estilos de Texto Inicial --- */
+#center-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 5rem;
+    color: #e60026;
+    font-family: 'Arial Black', Arial, sans-serif;
+    text-shadow: 2px 2px 8px #ffb3b3;
+    z-index: 2;
+    letter-spacing: 0.5rem;
+    user-select: none;
+    display: flex;
+    gap: 0.5rem;
+    pointer-events: none;
+}
+
+.letter {
+    opacity: 0;
+    transition: opacity 0.5s;
+}
+
+/* --- 3. Estilos del Árbol de Hello Kitty (PNG) --- */
+
+.tree-container {
+    /* Asegura que el contenedor tenga el nuevo tamaño */
+    width: 520px !important;
+    height: 520px !important;
+    /* Centrado absoluto */
+    position: absolute;
+    top: 48%;
+    left: 59%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    
+    /* 💥 FADE-IN: Opacidad a 0 y transición doble (Fade y Transform) */
+    opacity: 0; 
+    transition: opacity 1.5s ease-in-out, transform 1.2s cubic-bezier(.77,0,.18,1);
+}
+
+#tree-image {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+}
+
+/* Clase que el JavaScript añade para hacerlo visible con desvanecido */
+.tree-container.visible {
+    opacity: 1 !important; 
+}
+
+/* Selector para mover y agrandar el contenedor después de la transición */
+.tree-container.move-and-scale {
+    transition: transform 1.2s cubic-bezier(.77,0,.18,1);
+    /* Posición de Escritorio */
+    transform: translate(-50%, -50%) scale(1.35); 
+}
+
+/* --- 4. Estilos del Texto de Dedicatoria --- */
+.dedication-text {
+    position: absolute;
+    top: 50%;
+    left: 3%;
+    right: auto;
+    transform: translateY(-50%);
+    min-width: 320px;
+    max-width: 600px;
+    width: 60rem;
+    font-size: 1.5rem;
+    color: #050505;
+    font-family: 'Courier New', Courier, monospace;
+    white-space: pre-line;
+    z-index: 3;
+    opacity: 0;
+    max-height: 90vh;
+    overflow: auto;
+    padding-bottom: 2em;
+    /*background: rgba(255,255,255,0.80);*/
+    border-radius: 0.7em;
+    /*box-shadow: 0 2px 16px #e6002611;*/
+    transition: max-width 0.4s, min-width 0.4s, width 0.4s;
+}
+
+.dedication-text.typing {
+    opacity: 1;
+    animation: fadeInText 0.6s;
+}
+
+@keyframes fadeInText {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* --- 5. Estilos de Objetos Flotantes --- */
+#floating-objects {
+    position: fixed;
+    left: 0; top: 0;
+    width: 100vw; height: 100vh;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.floating-petal {
+    position: absolute;
+    will-change: transform, opacity;
+    opacity: 0.85;
+    pointer-events: none;
+    width: 24px; height: 32px;
+    background: radial-gradient(ellipse at 60% 30%, #ffd6e0 60%, #ff69b4 100%);
+    border-radius: 60% 40% 60% 40% / 60% 60% 40% 40%;
+}
+
+/* 🎀 Estilos para los lazos flotantes de Hello Kitty 🎀 */
+.floating-kitty-lazo {
+    position: absolute;
+    width: 60px !important; 
+    height: auto !important;
+    z-index: 5;
+    pointer-events: none;
+    filter: drop-shadow(0 0 2px rgba(255, 255, 255, 0.4)); 
+}
+
+
+/* --- 6. Estilos de Firma y Contador --- */
+.signature {
+    position: relative;
+    top: auto;
+    left: auto;
+    bottom: auto;
+    margin-top: 1.5em;
+    margin-left: 0;
+    display: block;
+    font-family: 'Dancing Script', 'Pacifico', cursive, sans-serif;
+    font-size: 2.2rem;
+    color: #e60026;
+    opacity: 0;
+    z-index: 5;
+    white-space: pre;
+    pointer-events: none;
+    transition: opacity 0.7s;
+}
+
+.signature.visible {
+    opacity: 1;
+    animation: signature-draw 2.2s steps(24) forwards;
+}
+
+@keyframes signature-draw {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0 0 0 0); }
+}
+
+.countdown {
+    position: fixed;
+    left: 60%;
+    bottom: 3%;
+    transform: translateX(-50%);
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 1.6rem;
+    color: #333;
+    background: #fff8;
+    padding: 0.4em 1em;
+    border-radius: 1em;
+    z-index: 2;
+    box-shadow: 0 2px 8px #e6002611;
+    pointer-events: none;
+    letter-spacing: 0.05em;
+    min-width: 220px;
+    text-align: center;
+    white-space: nowrap;
+    transition: opacity 0.8s cubic-bezier(.77,0,.18,1), transform 0.8s cubic-bezier(.77,0,.18,1);
+    opacity: 0;
+    transform: translateX(-50%) translateY(30px);
+}
+
+.countdown.visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* Oculta permanentemente el botón de música en todas las pantallas */
+#music-btn {
+    display: none !important;
+} 
+
+/* --- 7. Estilos Responsivos (Móviles) --- */
+@media (max-width: 700px) {
+    
+    /* Achicar el contenedor del árbol en MÓVIL */
+    .tree-container {
+        width: 350px !important;
+        height: 350px !important;
+    }
+    
+    .dedication-text {
+        left: 50%;
+        right: auto;
+        top: 8%;
+        transform: translateX(-50%) translateY(0);
+        min-width: 0;
+        max-width: 95vw;
+        width: 95vw;
+        font-size: 1.1rem;
+        padding: 0.7em 0.7em 0.7em 0.7em;
+    }
+    .signature {
+        font-size: 1.3rem;
+    }
+}
+/* NOTA: Las reglas de SVG y .initial-hidden han sido eliminadas para evitar conflictos. */
+
+/* ================================================= */
+/* 💥 ESTILOS PARA OCULTAR LA BARRA DE SCROLL (EN TODOS LOS NAVEGADORES) */
+/* ================================================= */
+
+/* Esconder la barra de desplazamiento en el contenedor del texto (para Chrome, Safari, etc.) */
+.dedication-text::-webkit-scrollbar {
+    display: none !important; /* La hace invisible */
+    width: 0 !important;
+    height: 0 !important;
+}
+
+/* Ocultar la barra para Firefox */
+.dedication-text {
+    scrollbar-width: none !important; 
+}
+
+/* Ocultar la barra para IE y Edge antiguo */
+.dedication-text {
+    -ms-overflow-style: none !important; 
+}

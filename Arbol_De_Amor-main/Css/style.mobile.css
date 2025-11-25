@@ -1,0 +1,62 @@
+/* --- Estilos Móviles (Para pantallas de hasta 700px) --- */
+
+/* 🌳 ÁRBOL MÓVIL (Más pequeño y abajo del mensaje) */
+.tree-container {
+    /* Tamaño reducido */
+    width: 180px !important; /* Aumentado ligeramente para mejor visualización */
+    height: 250px !important;
+    
+    /* POSICIÓN MÓVIL: Centrado horizontal, más abajo para liberar el texto */
+    top: 78%; /* Lo muevo un poco más arriba para que no estorbe al contador */
+    left: 50%;
+    /* El transform inicial se maneja en JS, pero lo re-declaramos para asegurar */
+    transform: translate(-50%, -50%); 
+}
+
+/* ESCALADO FINAL MÓVIL (Ajuste después de la animación de movimiento) */
+.tree-container.move-and-scale {
+    transition: transform 1.2s cubic-bezier(.77,0,.18,1);
+    /* Se mantiene la posición centrada (top: 70%) y se escala */
+    transform: translate(-50%, -50%) scale(1.15) !important; 
+}
+
+/* 📝 TEXTO DEDICATORIA MÓVIL (Arriba, más pequeño) */
+.dedication-text {
+    left: 49%; /* Centrado absoluto */
+    right: auto;
+    top: 2%; /* Muy cerca de la parte superior */
+    transform: translateX(-50%) translateY(0);
+    min-width: 0;
+    max-width: 95vw;
+    width: 95vw;
+    font-size: 0.9rem; /* Ligeramente aumentado para mejor lectura */
+    padding: 0.7em;
+    
+    /* Altura máxima reducida para liberar espacio al árbol */
+    max-height: 65vh; /* Asegura que no choque con el árbol */
+    overflow: auto;
+}
+
+/* Firma Móvil */
+.signature {
+    font-size: 1.3rem;
+    margin-top: 1.5em;
+}
+
+/* ⏱️ CONTADOR MÓVIL (Abajo y Centrado) */
+.countdown {
+    /* Posición */
+    left: 50%; 
+    bottom: 2%; /* Fijo en el fondo */
+    
+    /* Centrado y estilos */
+    transform: translateX(-50%); 
+    font-size: 0.7rem; /* Ligeramente aumentado para que sea legible */
+    min-width: 80vw;
+    max-width: 95vw;
+}
+
+.countdown.visible {
+    /* Aseguramos que solo se mueva a translateY(0) y mantenga el centrado */
+    transform: translateX(-50%) translateY(0) !important;
+}
